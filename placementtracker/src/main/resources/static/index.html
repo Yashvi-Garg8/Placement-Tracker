@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Placement Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <h1>📋 Placement Tracker</h1>
+        <p class="subtitle">Track your internship & job applications</p>
+    </div>
+</header>
+
+<main>
+    <!-- Summary Cards -->
+    <section class="summary" id="summary"></section>
+
+    <!-- Controls -->
+    <section class="controls">
+        <input type="text" id="searchInput" placeholder="Search by company..." oninput="fetchApplications()" />
+        <select id="statusFilter" onchange="fetchApplications()">
+            <option value="">All Statuses</option>
+            <option>Applied</option>
+            <option>OA</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+        </select>
+        <button class="btn-primary" onclick="openModal()">+ Add Application</button>
+    </section>
+
+    <!-- Table -->
+    <section class="table-wrap">
+        <table id="appTable">
+            <thead>
+            <tr>
+                <th>Company</th><th>Role</th><th>Status</th>
+                <th>Applied Date</th><th>Job Link</th><th>Notes</th><th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="appBody"></tbody>
+        </table>
+        <p id="emptyMsg" style="display:none; text-align:center; color:#888; padding:2rem;">No applications found.</p>
+    </section>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+        <h2 id="modalTitle">Add Application</h2>
+        <div class="form-grid">
+            <input type="hidden" id="appId" />
+            <div class="form-group">
+                <label>Company *</label>
+                <input type="text" id="company" placeholder="e.g. Google" />
+            </div>
+            <div class="form-group">
+                <label>Role *</label>
+                <input type="text" id="role" placeholder="e.g. SDE Intern" />
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select id="status">
+                    <option>Applied</option><option>OA</option>
+                    <option>Interview</option><option>Offer</option><option>Rejected</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Applied Date</label>
+                <input type="date" id="appliedDate" />
+            </div>
+            <div class="form-group full">
+                <label>Job Link</label>
+                <input type="url" id="jobLink" placeholder="https://..." />
+            </div>
+            <div class="form-group full">
+                <label>Notes</label>
+                <textarea id="notes" rows="3" placeholder="Any notes..."></textarea>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+            <button class="btn-primary" onclick="saveApplication()">Save</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

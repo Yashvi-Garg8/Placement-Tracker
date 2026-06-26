@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/PlacementTracker.iml" filepath="$PROJECT_DIR$/.idea/PlacementTracker.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.yashvi.PlacementTracker.main.iml" filepath="$PROJECT_DIR$/.idea/modules/com.yashvi.PlacementTracker.main.iml" />
     </modules>
   </component>
 </project>
