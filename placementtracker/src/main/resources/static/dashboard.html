@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Placement Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span>📋 Placement Tracker</span>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">User</span>
+                    <span class="user-email" id="userEmail">user@example.com</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <span>📊 Dashboard</span>
+                </a>
+                <a href="analytics.html" class="menu-item">
+                    <span>📈 Analytics</span>
+                </a>
+            </nav>
+
+            <button class="btn btn-secondary" onclick="handleLogout()" style="margin-top: auto; background-color: rgba(255,255,255,0.08); color: white;">
+                Sign Out
+            </button>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>My Applications</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Track, manage, and progress your application pipeline.</p>
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button class="btn btn-secondary" onclick="exportCsv()">
+                        Export CSV
+                    </button>
+                    <button class="btn btn-primary" onclick="openModal()">
+                        + Add Application
+                    </button>
+                </div>
+            </header>
+
+            <!-- Status Summary -->
+            <section class="summary-cards" id="summaryCardsContainer">
+                <div class="summary-card" data-status="Applied" onclick="toggleStatusFilter('Applied')">
+                    <div class="card-val" id="count-Applied">0</div>
+                    <div class="card-lbl">Applied</div>
+                </div>
+                <div class="summary-card" data-status="OA" onclick="toggleStatusFilter('OA')">
+                    <div class="card-val" id="count-OA">0</div>
+                    <div class="card-lbl">OA</div>
+                </div>
+                <div class="summary-card" data-status="Interview" onclick="toggleStatusFilter('Interview')">
+                    <div class="card-val" id="count-Interview">0</div>
+                    <div class="card-lbl">Interview</div>
+                </div>
+                <div class="summary-card" data-status="Offer" onclick="toggleStatusFilter('Offer')">
+                    <div class="card-val" id="count-Offer">0</div>
+                    <div class="card-lbl">Offer</div>
+                </div>
+                <div class="summary-card" data-status="Rejected" onclick="toggleStatusFilter('Rejected')">
+                    <div class="card-val" id="count-Rejected">0</div>
+                    <div class="card-lbl">Rejected</div>
+                </div>
+            </section>
+
+            <!-- Controls (Search/Filter/Sort) -->
+            <section class="controls-bar">
+                <div class="controls-left">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search by company..." oninput="handleSearchInput()">
+                    <select class="sort-select" id="sortSelect" onchange="handleSortSelect()">
+                        <option value="date-desc">Newest Applied</option>
+                        <option value="date-asc">Oldest Applied</option>
+                        <option value="company">Company (A-Z)</option>
+                        <option value="deadline">Upcoming Deadline</option>
+                    </select>
+                </div>
+                <div id="activeFilterBadge" style="display: none; align-items: center; gap: 0.5rem; background: #e2e8f0; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.85rem; font-weight: 500;">
+                    Filtered status: <strong id="filterValue">Applied</strong>
+                    <span style="cursor: pointer; color: red; font-weight: bold;" onclick="clearStatusFilter()">×</span>
+                </div>
+            </section>
+
+            <!-- Applications Grid Table -->
+            <section class="table-container">
+                <table id="appTable">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Applied Date</th>
+                            <th>Deadline</th>
+                            <th>Job Link</th>
+                            <th>Notes</th>
+                            <th>Stage Progress</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appBody">
+                        <!-- Dynamically filled -->
+                    </tbody>
+                </table>
+                <div id="emptyMsg" style="display: none; text-align: center; color: var(--text-muted); padding: 3rem;">
+                    No applications matching the criteria.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit/Add Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="handleModalOverlayClick(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Application</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                    <input type="hidden" id="appId">
+                    
+                    <div class="form-group">
+                        <label for="company">Company *</label>
+                        <input type="text" id="company" placeholder="e.g. Google" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role">Role *</label>
+                        <input type="text" id="role" placeholder="e.g. SDE Intern" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="Applied">Applied</option>
+                            <option value="OA">OA</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appliedDate">Applied Date</label>
+                        <input type="date" id="appliedDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deadline">Deadline (Application/OA)</label>
+                        <input type="date" id="deadline">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="jobLink">Job Link</label>
+                        <input type="url" id="jobLink" placeholder="https://jobs.google.com/...">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Add preparation notes, coding links, next steps..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveApplication()">Save Application</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

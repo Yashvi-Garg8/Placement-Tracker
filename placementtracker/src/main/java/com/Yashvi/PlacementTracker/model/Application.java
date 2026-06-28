@@ -11,10 +11,12 @@ public class Application {
 
     @Id
     private String id;
+    private String userId; // Isolated by user
     private String company;
     private String role;
     private String status;
-    private String jobLink;
     private LocalDate appliedDate;
+    private LocalDate deadline; // Target deadline
+    private String jobLink;
     private String notes;
 }

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Placement Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span>📋 Placement Tracker</span>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">User</span>
+                    <span class="user-email" id="userEmail">user@example.com</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span>📊 Dashboard</span>
+                </a>
+                <a href="analytics.html" class="menu-item active">
+                    <span>📈 Analytics</span>
+                </a>
+            </nav>
+
+            <button class="btn btn-secondary" onclick="handleLogout()" style="margin-top: auto; background-color: rgba(255,255,255,0.08); color: white;">
+                Sign Out
+            </button>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>Insights & Analytics</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Analyze your placement journey, conversion funnels, and submission timelines.</p>
+                </div>
+            </header>
+
+            <!-- Chart Analytics Grid -->
+            <section class="analytics-grid">
+                <!-- Bar Chart: Applications per Status -->
+                <div class="chart-card">
+                    <h3>Applications Status Breakdown</h3>
+                    <div class="chart-container">
+                        <canvas id="statusBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Line Chart: Applications Submitted Over Time (by week) -->
+                <div class="chart-card">
+                    <h3>Weekly Application Submissions</h3>
+                    <div class="chart-container">
+                        <canvas id="timelineLineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Conversion Funnel: Pipeline funnel with drop-off rates -->
+                <div class="chart-card full">
+                    <h3>Pipeline Conversion Funnel</h3>
+                    <div class="funnel-visual" id="funnelContainer">
+                        <!-- Funnel rows will be populated by JS -->
+                        <div class="funnel-row">
+                            <div class="funnel-label">Applied</div>
+                            <div class="funnel-bar-wrap">
+                                <div class="funnel-bar" id="funnelBar-Applied" style="width: 100%;">0 (100%)</div>
+                            </div>
+                            <div class="funnel-rate">Base</div>
+                        </div>
+                        <div class="funnel-row">
+                            <div class="funnel-label">OA</div>
+                            <div class="funnel-bar-wrap">
+                                <div class="funnel-bar" id="funnelBar-OA" style="width: 0%;">0 (0%)</div>
+                            </div>
+                            <div class="funnel-rate" id="funnelRate-OA">0% rate</div>
+                        </div>
+                        <div class="funnel-row">
+                            <div class="funnel-label">Interview</div>
+                            <div class="funnel-bar-wrap">
+                                <div class="funnel-bar" id="funnelBar-Interview" style="width: 0%;">0 (0%)</div>
+                            </div>
+                            <div class="funnel-rate" id="funnelRate-Interview">0% rate</div>
+                        </div>
+                        <div class="funnel-row">
+                            <div class="funnel-label">Offer</div>
+                            <div class="funnel-bar-wrap">
+                                <div class="funnel-bar" id="funnelBar-Offer" style="width: 0%;">0 (0%)</div>
+                            </div>
+                            <div class="funnel-rate" id="funnelRate-Offer">0% rate</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

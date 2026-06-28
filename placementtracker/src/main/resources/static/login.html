@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Placement Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Form Side -->
+        <div class="auth-form-side">
+            <div class="auth-box">
+                <div class="auth-header">
+                    <h1 id="authTitle">Welcome Back</h1>
+                    <p id="authSubtitle">Please enter your credentials to access your tracker</p>
+                </div>
+
+                <form class="auth-form" id="authForm" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-group" id="nameGroup" style="display: none;">
+                        <label for="nameInput">Full Name</label>
+                        <input type="text" id="nameInput" placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emailInput">Email Address</label>
+                        <input type="email" id="emailInput" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passwordInput">Password</label>
+                        <input type="password" id="passwordInput" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="error-msg" id="authError">Invalid email or password</div>
+
+                    <button type="submit" class="btn btn-primary" id="authSubmitBtn">Sign In</button>
+                </form>
+
+                <div class="divider">or continue with</div>
+
+                <button class="btn btn-oauth" onclick="handleGoogleLogin()">
+                    <svg style="width:18px;height:18px;" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v3.92h6.69c-.29 1.5-.1.85-2.08 2.18v1.81h3.36c1.97-1.81 3.1-4.48 3.1-7.44z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.97-1.08 7.96-2.91l-3.86-3c-1.08.72-2.45 1.16-4.1 1.16-3.15 0-5.81-2.13-6.76-5.01H1.86v3.1A11.96 11.96 0 0 0 12 24z"/>
+                        <path fill="#FBBC05" d="M5.24 14.24a7.15 7.15 0 0 1 0-4.48v-3.1H1.86a11.96 11.96 0 0 0 0 10.68l3.38-3.1z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.43-3.43A11.92 11.92 0 0 0 12 0 11.96 11.96 0 0 0 1.86 5.66l3.38 3.1c.95-2.88 3.61-5.01 6.76-5.01z"/>
+                    </svg>
+                    Google Workspace
+                </button>
+
+                <div class="auth-toggle">
+                    <span id="toggleAuthText">Don't have an account? <span onclick="toggleAuthMode()">Sign up</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info/Stats Side -->
+        <div class="auth-hero-side">
+            <h2>Track & Secure Your Placement Season</h2>
+            <p>Placement Tracker centralizes all your internship and job applications. Stay organized, monitor your status pipeline from Online Assessment to Offer, set crucial deadlines, and receive automated email alerts so you never miss an interview opportunity.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
